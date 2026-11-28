@@ -1,0 +1,175 @@
+:root {
+    --white: #FFFFFF;
+    --paper: #F4F8FD;
+    --sky: #D6E6F5;
+    --cobalt: #2D5DA1;
+    --navy: #1C3557;
+    --ink: #1E2B3D;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --white: #101A29;
+      --paper: #0C1522;
+      --sky: #1E3350;
+      --cobalt: #8DB7EA;
+      --navy: #E4EEF9;
+      --ink: #E4EEF9;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Nunito", system-ui, sans-serif;
+    font-weight: 400;
+    line-height: 1.65;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  a:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  header {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem clamp(1.25rem, 5vw, 3rem);
+    background: var(--white);
+    border-bottom: 2px dashed var(--sky);
+  }
+  .brand { font-family: "Caveat", cursive; font-weight: 700; font-size: 1.9rem; color: var(--navy); text-decoration: none; line-height: 1; }
+  nav { display: flex; gap: 1.2rem; font-weight: 600; font-size: 0.95rem; }
+  nav a { color: var(--ink); text-decoration: none; }
+  nav a:hover { color: var(--cobalt); }
+
+  .hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(2rem, 5vw, 3.5rem);
+    align-items: center;
+    padding: clamp(2.5rem, 7vw, 5rem) clamp(1.25rem, 5vw, 3rem);
+  }
+  .hero h1 {
+    font-family: "Caveat", cursive;
+    font-weight: 700;
+    font-size: clamp(3.4rem, 9vw, 6.2rem);
+    line-height: 0.92;
+    color: var(--navy);
+  }
+  .hero p { margin-top: 1.2rem; max-width: 36ch; font-size: 1.1rem; }
+  .hero .photo {
+    aspect-ratio: 4 / 5;
+    border-radius: 28px 28px 90px 28px;
+    overflow: hidden;
+    background: var(--sky);
+    box-shadow: 10px 10px 0 var(--sky);
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 1.6rem;
+    background: var(--cobalt);
+    color: var(--white);
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .btn:hover { background: var(--navy); }
+  .btn.ghost { background: transparent; color: var(--navy); box-shadow: inset 0 0 0 2px var(--navy); }
+
+  section { max-width: 1100px; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 3rem); }
+  section h2 {
+    font-family: "Caveat", cursive;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 6vw, 3.6rem);
+    line-height: 1;
+    color: var(--navy);
+    margin-bottom: 1.8rem;
+  }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .gallery .tile { aspect-ratio: 1; border-radius: 22px; overflow: hidden; background: var(--sky); }
+  .gallery .tile:nth-child(3n+2) { border-radius: 22px 60px 22px 22px; }
+
+  .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem 2.2rem; }
+  .group { background: var(--white); border-radius: 24px; padding: 1.5rem 1.6rem; box-shadow: 0 1px 0 var(--sky); }
+  .group h3 {
+    font-family: "Caveat", cursive;
+    font-weight: 700;
+    font-size: 1.9rem;
+    color: var(--cobalt);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  .group ul { list-style: none; }
+  .group li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; border-bottom: 1px dotted var(--sky); }
+  .group li:last-child { border-bottom: none; }
+  .group li small { display: block; opacity: 0.7; font-size: 0.85rem; }
+  .group li .price { font-weight: 700; white-space: nowrap; color: var(--navy); }
+
+  .also { margin-top: 2rem; padding: 1.4rem 1.6rem; background: var(--sky); border-radius: 60px 22px 22px 22px; }
+  .also h3 { font-family: "Caveat", cursive; font-weight: 700; font-size: 1.8rem; color: var(--navy); }
+
+  .custom { background: var(--white); }
+  .custom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+  .custom p { max-width: 46ch; font-size: 1.1rem; }
+  .custom .photo { aspect-ratio: 1; border-radius: 90px 22px 22px 90px; overflow: hidden; background: var(--sky); }
+
+  .contact-list { display: grid; gap: 0.9rem; }
+  .contact-list a {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 1.1rem 1.3rem;
+    background: var(--white);
+    border-radius: 18px;
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: inset 6px 0 0 var(--cobalt);
+  }
+  .contact-list a:hover { background: var(--sky); }
+  .contact-list span { font-weight: 600; }
+  .contact-list strong { font-weight: 700; color: var(--navy); }
+
+  footer {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 2rem clamp(1.25rem, 5vw, 3rem) calc(2rem + env(safe-area-inset-bottom, 0px));
+    font-family: "Caveat", cursive;
+    font-size: 1.5rem;
+  }
+
+  @media (max-width: 760px) {
+    .hero, .custom-grid { grid-template-columns: 1fr; }
+    .hero .photo { aspect-ratio: 1; }
+    .custom .photo { aspect-ratio: 4 / 3; border-radius: 22px 90px 22px 22px; }
+    nav a:not(.cta-nav) { display: none; }
+  }
+  .wa-float {
+    position: fixed;
+    right: 1.25rem;
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.2rem;
+    background: #25D366;
+    color: #fff;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(0,0,0,.18);
+  }
+  .wa-float:hover { filter: brightness(0.95); }
+  .wa-quick { margin-top: 0.9rem; }
+  .wa-quick a { color: var(--cobalt); font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
